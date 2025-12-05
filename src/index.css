@@ -1,0 +1,337 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif; /* Set global professional font */
+}
+
+.app-container {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Blue logo background blob */
+.bg-bluelogo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  height: 25em;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 2s ease, opacity 1s ease;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.bg-bluelogo.initial-bluelogo {
+  opacity: 1;
+  z-index: 1; /* show above white background */
+}
+
+
+
+
+
+.scale-bg {
+  transform: translate(-50%, -50%) scale(50);
+  opacity: 1;
+}
+.tagline {
+  font-family: 'Caveat', cursive;
+  font-size: 2rem;
+  color: white;          /* changed from default to white */
+  margin-bottom: 2rem;   /* less spacing for tighter look */
+}
+
+/* Improve Get Started button */
+.get-started {
+  background-color: white;         /* White background */
+  color: #00004d;                  /* Dark blue text (you can adjust this shade) */
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: 2px solid white;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.get-started:hover {
+  background-color: #f0f0f0;       /* Light gray on hover */
+  color: #000066;                  /* Slightly deeper blue on hover */
+}
+
+
+
+
+/* Slightly lower the blue blob */
+.bg-bluelogo {
+  top: 48%; /* ✅ Previously was 48% */
+}
+
+
+/* Logo wrapper - stays centered or moves up */
+/* Logo wrapper - stays centered or moves up */
+.logo-wrapper {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  transition: transform 2s cubic-bezier(0.25, 0.1, 0.25, 1); /* Smoother curve, longer duration */
+  z-index: 10;
+}
+
+/* Move logo-wrapper upward on animation */
+.move-up {
+  transform: translate(-50%, -60%); /* Reduced distance for smoother effect */
+}
+
+/* Logo image */
+.centered-logo {
+  height: 30em;
+  z-index: 10;
+}
+
+/* Welcome text fade-in */
+.welcome-text {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: white;
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0s;
+  white-space: nowrap;
+  text-align: center;
+  margin-top: 40rem;
+  font-family: 'Patrick Hand', cursive;
+}
+
+.content-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tagline{
+  text-align: center;
+  font-family: 'Patrick Hand', cursive;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.signin-text {
+  color: white;
+  font-size: 0.9rem;
+}
+
+.signin-link {
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.content-below-logo {
+  position: absolute;
+  top: 60%; /* 🟢 Push below the logo */
+
+  transform: translateX(-50%);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* Smooth fade-in animation */
+/* Fade-in with slight upward motion */
+@keyframes fadeInUpLogin {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-login-item {
+  opacity: 0;
+  animation: fadeInUpLogin 0.6s ease-out forwards;
+}
+
+.fade-in-delay-1 { animation-delay: 0.2s; }
+.fade-in-delay-2 { animation-delay: 0.4s; }
+.fade-in-delay-3 { animation-delay: 0.6s; }
+
+/* Fade Transition for React Transition Group */
+.fade-enter {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.fade-enter-active {
+  opacity: 1;
+  transform: translateX(0%);
+  transition: opacity 300ms ease-in-out, transform 300ms ease-in-out;
+}
+
+.fade-exit {
+  opacity: 1;
+  transform: translateX(0%);
+}
+
+.fade-exit-active {
+  opacity: 0;
+  transform: translateX(100%);
+  transition: opacity 300ms ease-in-out, transform 300ms ease-in-out;
+}
+
+/* Page Fade-in Transition */
+.page-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Voice button styling - ensure perfect circle */
+.voice-button {
+  border-radius: 50% !important;
+  -webkit-border-radius: 50% !important;
+  -moz-border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  max-width: 40px !important;
+  max-height: 40px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Emoji button styling - ensure perfect circle */
+.emoji-button {
+  border-radius: 50% !important;
+  -webkit-border-radius: 50% !important;
+  -moz-border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  max-width: 40px !important;
+  max-height: 40px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.center-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Mobile responsive styles for messaging page */
+@media (max-width: 768px) {
+  .messaging-container {
+    flex-direction: column !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+  }
+  
+  .messaging-left-panel {
+    width: 100% !important;
+    height: 100vh !important;
+    border-right: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  
+  .messaging-right-panel {
+    display: none !important;
+  }
+  
+  /* Ensure mobile chat screen takes full height */
+  .mobile-chat-screen {
+    height: 100vh !important;
+    width: 100vw !important;
+  }
+  
+  /* Adjust font sizes for mobile */
+  .mobile-friendly-text {
+    font-size: 0.9rem;
+  }
+  
+  /* Touch-friendly button sizes */
+  .mobile-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Ensure content areas don't overflow */
+  .messaging-left-panel > div {
+    flex-shrink: 0;
+  }
+  
+  /* Make sure bottom navigation is always visible */
+  .messaging-left-panel > div:last-child {
+    position: relative;
+    z-index: 10;
+  }
+  
+  /* Ensure voice and emoji buttons are perfectly round */
+  button[title*="voice"], button[title*="recording"], .voice-button, .emoji-button {
+    border-radius: 50% !important;
+    -webkit-border-radius: 50% !important;
+    -moz-border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    max-width: 40px !important;
+    max-height: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
