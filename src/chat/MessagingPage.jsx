@@ -5,7 +5,6 @@ import ChatScreen from "./ChatScreen";
 import { useNavigate } from "react-router-dom";
 import API from '../api';
 import NotificationModal from '../componets/NotificationModal'; // Import the new modal component
-import { io } from 'socket.io-client'; // Import socket.io-client
 import { getImageUrl } from '../utils/imageUtils';
 import { createSocketConnection } from '../utils/socketUtils';
 

@@ -6,7 +6,6 @@ import UserProfileModal from './UserProfileModal'; // Import the new modal compo
 import EmojiPicker from 'emoji-picker-react'; // Import EmojiPicker
 import { MdEmojiEmotions } from "react-icons/md"; // Import emoji icon
 import PasswordVerificationModal from '../componets/PasswordVerificationModal';
-import { io } from 'socket.io-client'; // Import socket.io-client
 import { getImageUrl } from '../utils/imageUtils';
 import { createSocketConnection } from '../utils/socketUtils';
 

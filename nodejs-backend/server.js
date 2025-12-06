@@ -1,8 +1,5 @@
 require('dotenv').config();
 
-// Set default values for environment variables
-process.env.JWT_SECRET = process.env.JWT_SECRET || 'default-jwt-secret-for-development-only';
-console.log('Server JWT_SECRET:', process.env.JWT_SECRET ? 'Set' : 'Missing');
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -26,16 +23,17 @@ const io = new Server(server, {
       // Allow requests with no origin (like mobile apps)
       if (!origin) return callback(null, true);
       
-      // Allow localhost and common local network IPs
+      // Allow localhost, common local network IPs, and production frontend
       const allowedOrigins = [
+        'https://sentinal-connect.vercel.app',
         'http://localhost:5173',
         'http://127.0.0.1:5173',
-        'http://192.168.242.237:5173', // Your previous IP
-        'http://155.155.1.54:5173', // Your current IP
-        /^http:\/\/192\.168\.\d+\.\d+:5173$/, // Allow any 192.168.x.x IP
-        /^http:\/\/10\.\d+\.\d+\.\d+:5173$/,  // Allow any 10.x.x.x IP
-        /^http:\/\/172\.(1[6-9]|2\d|3[01])\.\d+\.\d+:5173$/, // Allow 172.16-31.x.x IPs
-        /^http:\/\/155\.155\.\d+\.\d+:5173$/ // Allow any 155.155.x.x IP
+        'http://192.168.242.237:5173',
+        'http://155.155.1.54:5173',
+        /^http:\/\/192\.168\.\d+\.\d+:5173$/,
+        /^http:\/\/10\.\d+\.\d+\.\d+:5173$/,
+        /^http:\/\/172\.(1[6-9]|2\d|3[01])\.\d+\.\d+:5173$/,
+        /^http:\/\/155\.155\.\d+\.\d+:5173$/
       ];
       
       const isAllowed = allowedOrigins.some(allowedOrigin => {
@@ -89,16 +87,17 @@ app.use(cors({
     // Allow requests with no origin (like mobile apps or curl requests)
     if (!origin) return callback(null, true);
     
-    // Allow localhost and common local network IPs
+    // Allow localhost, common local network IPs, and production frontend
     const allowedOrigins = [
+      'https://sentinal-connect.vercel.app',
       'http://localhost:5173',
       'http://127.0.0.1:5173',
-      'http://192.168.242.237:5173', // Your previous IP
-      'http://155.155.1.54:5173', // Your current IP
-      /^http:\/\/192\.168\.\d+\.\d+:5173$/, // Allow any 192.168.x.x IP
-      /^http:\/\/10\.\d+\.\d+\.\d+:5173$/,  // Allow any 10.x.x.x IP
-      /^http:\/\/172\.(1[6-9]|2\d|3[01])\.\d+\.\d+:5173$/, // Allow 172.16-31.x.x IPs
-      /^http:\/\/155\.155\.\d+\.\d+:5173$/ // Allow any 155.155.x.x IP
+      'http://192.168.242.237:5173',
+      'http://155.155.1.54:5173',
+      /^http:\/\/192\.168\.\d+\.\d+:5173$/,
+      /^http:\/\/10\.\d+\.\d+\.\d+:5173$/,
+      /^http:\/\/172\.(1[6-9]|2\d|3[01])\.\d+\.\d+:5173$/,
+      /^http:\/\/155\.155\.\d+\.\d+:5173$/
     ];
     
     const isAllowed = allowedOrigins.some(allowedOrigin => {
@@ -133,6 +132,10 @@ app.get('/api/health', (_, res) => res.json({ ok: true }));
 
 const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/messagingapp';
+
+if (!process.env.MONGO_URI) {
+  console.warn('⚠️  MONGO_URI not set, using default localhost connection');
+}
 
 mongoose.connect(MONGO_URI)
   .then(() => {
