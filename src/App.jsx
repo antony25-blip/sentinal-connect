@@ -9,6 +9,7 @@ import MessagingPage from './chat/MessagingPage';
 import ChatScreen from './chat/ChatScreen';
 import AdminDashboard from './pages/AdminDashboard.jsx'
 import AddFriends from './componets/AddFriends.jsx'
+import DemoTag from './componets/DemoTag.jsx'
 
 function App() {
   const [showNotifications, setShowNotifications] = useState(false);
@@ -39,6 +40,7 @@ function App() {
 
   return (
     <Router>
+      <DemoTag />
       {/* Removed the bell icon and children display from here */}
       <Routes>
         <Route path="/" element={<Home />} />
